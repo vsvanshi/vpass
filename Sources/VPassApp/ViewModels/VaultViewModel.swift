@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import Foundation
 import UniformTypeIdentifiers
 import VPassCore
@@ -31,6 +32,7 @@ final class VaultViewModel: ObservableObject {
     private var automaticBackupTask: Task<Void, Never>?
     private var pendingAutomaticBackupTask: Task<Void, Never>?
     private var clipboardClearTask: Task<Void, Never>?
+    private var activationSubscription: AnyCancellable?
 
     // De-facto standard type that tells clipboard managers not to record the
     // item (http://nspasteboard.org). Marked on every secret we copy.
@@ -54,6 +56,15 @@ final class VaultViewModel: ObservableObject {
         selectedTag = VaultTag.all.contains(where: { $0.name == savedTag }) ? savedTag : VaultTag.personal.name
         reload()
         syncTOTPIfNeeded(showSuccess: false)
+        // VPass can stay unlocked for a day, so unlocking no longer refreshes
+        // often enough to pick up iCloud changes from other devices.
+        activationSubscription = NotificationCenter.default
+            .publisher(for: NSApplication.didBecomeActiveNotification)
+            .sink { [weak self] _ in
+                MainActor.assumeIsolated {
+                    self?.reload()
+                }
+            }
     }
 
     var selectedTagRecords: [CredentialRecord] {

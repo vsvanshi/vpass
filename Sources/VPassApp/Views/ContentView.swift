@@ -45,17 +45,12 @@ struct ContentView: View {
                 .environmentObject(viewModel)
                 .frame(width: 540, height: 620)
         }
-        .onAppear {
-            authenticator.unlockIfRecentlyAuthenticated()
-        }
         // The red close button bypasses applicationShouldTerminate, so without
-        // this the vault stayed unlocked indefinitely and the Dock icon stuck
-        // around with no window. Mirror the ⌘Q path: lock and drop to the menu
-        // bar. The policy switch is deferred a runloop turn — flipping it
-        // inside willClose (while the window is still key) can leave the Dock
-        // icon behind.
+        // this the Dock icon stuck around with no window. Mirror the ⌘Q path:
+        // drop to the menu bar, staying unlocked. The policy switch is deferred
+        // a runloop turn — flipping it inside willClose (while the window is
+        // still key) can leave the Dock icon behind.
         .background(WindowCloseObserver {
-            AppAuthenticator.shared.lock()
             DispatchQueue.main.async {
                 NSApplication.shared.setActivationPolicy(.accessory)
             }
@@ -172,6 +167,16 @@ struct ContentView: View {
                 }
                 .disabled(viewModel.isAutomaticBackupRunning)
                 .help("Back Up Now")
+            }
+
+            ToolbarItem {
+                Button {
+                    authenticator.lock()
+                } label: {
+                    Label("Lock", systemImage: "lock")
+                }
+                .keyboardShortcut("l", modifiers: .command)
+                .help("Lock VPass (Cmd+L)")
             }
 
             ToolbarItem {
@@ -373,13 +378,14 @@ private struct SettingsView: View {
                     Text("15 minutes").tag(15)
                     Text("30 minutes").tag(30)
                     Text("1 hour").tag(60)
+                    Text("1 day").tag(24 * 60)
                 }
                 .labelsHidden()
                 .frame(width: 140)
             }
             .font(.subheadline)
 
-            Text("Locks the vault when VPass hasn't been used for this long. Closing the window locks it immediately.")
+            Text("Locks the vault when VPass hasn't been used for this long. Closing the window keeps it unlocked. To lock it yourself, use the Lock button or Cmd+L.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

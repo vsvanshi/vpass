@@ -125,7 +125,6 @@ final class VPassAppDelegate: NSObject, NSApplicationDelegate {
             window.orderOut(nil)
         }
         NSApplication.shared.setActivationPolicy(.accessory)
-        AppAuthenticator.shared.lock()
     }
 
     private func showWindows() {
@@ -156,6 +155,7 @@ private extension NSEvent {
 
 private struct MenuBarRootView: View {
     @EnvironmentObject private var viewModel: VaultViewModel
+    @EnvironmentObject private var authenticator: AppAuthenticator
     @Environment(\.openWindow) private var openWindow
 
     let checkForUpdates: () -> Void
@@ -177,6 +177,15 @@ private struct MenuBarRootView: View {
                 }
 
                 Spacer()
+
+                Button {
+                    // Close first: swapping to the lock screen resizes the panel.
+                    MenuBarPanel.closeAndReturnFocus()
+                    authenticator.lock()
+                } label: {
+                    Label("Lock", systemImage: "lock")
+                }
+                .disabled(!authenticator.isUnlocked)
 
                 Button {
                     checkForUpdates()

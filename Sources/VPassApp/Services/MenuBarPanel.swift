@@ -26,6 +26,10 @@ final class QuickSearchPanel {
             hide()
             return
         }
+        // This panel doesn't activate VPass, so refresh here as well.
+        if AppAuthenticator.shared.isUnlocked {
+            viewModel?.reload()
+        }
         QuickSearchContext.shared.didOpen()
         guard let panel = panel ?? makePanel() else {
             return

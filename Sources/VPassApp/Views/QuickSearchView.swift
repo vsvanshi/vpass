@@ -81,9 +81,6 @@ struct QuickSearchView: View {
                 viewModel.reload()
             }
         }
-        .onAppear {
-            authenticator.unlockIfRecentlyAuthenticated()
-        }
     }
 
     private var unlockedContent: some View {

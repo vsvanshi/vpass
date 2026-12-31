@@ -7,14 +7,11 @@ final class AppAuthenticator: ObservableObject {
     static let shared = AppAuthenticator()
 
     static let autoLockMinutesDefaultsKey = "security.autoLockMinutes"
-    static let autoLockMinutesDefault = 10
+    static let autoLockMinutesDefault = 24 * 60
 
     @Published private(set) var isUnlocked = false
     @Published private(set) var isAuthenticating = false
     @Published var errorMessage: String?
-
-    private let authenticationGraceInterval: TimeInterval = 60
-    private var lastAuthenticatedAt: Date?
 
     private var activityMonitor: Any?
     private var idleCheckTimer: Timer?
@@ -30,11 +27,7 @@ final class AppAuthenticator: ObservableObject {
     }
 
     func authenticate(reason: String = "Unlock VPass to access your credentials.") {
-        if unlockIfRecentlyAuthenticated() {
-            return
-        }
-
-        guard !isAuthenticating else {
+        guard !isUnlocked, !isAuthenticating else {
             return
         }
 
@@ -54,20 +47,8 @@ final class AppAuthenticator: ObservableObject {
         }
     }
 
-    @discardableResult
-    func unlockIfRecentlyAuthenticated(now: Date = Date()) -> Bool {
-        guard let lastAuthenticatedAt,
-              now.timeIntervalSince(lastAuthenticatedAt) <= authenticationGraceInterval else {
-            return false
-        }
-
-        isUnlocked = true
-        isAuthenticating = false
-        errorMessage = nil
-        startIdleMonitoring()
-        return true
-    }
-
+    /// Locks until the next Touch ID or password check. Only the Lock button
+    /// and the idle timeout call this; closing the window does not lock.
     func lock() {
         isUnlocked = false
         isAuthenticating = false
@@ -76,7 +57,6 @@ final class AppAuthenticator: ObservableObject {
     }
 
     private func markAuthenticated() {
-        lastAuthenticatedAt = Date()
         isUnlocked = true
         errorMessage = nil
         startIdleMonitoring()
@@ -124,13 +104,13 @@ final class AppAuthenticator: ObservableObject {
         guard isUnlocked else {
             return
         }
-        let minutes = autoLockMinutes
-        guard minutes > 0 else {
-            return
-        }
-        if Date().timeIntervalSince(lastActivityAt) >= TimeInterval(minutes) * 60 {
+        if Self.shouldAutoLock(afterMinutes: autoLockMinutes, lastActivityAt: lastActivityAt) {
             lock()
         }
+    }
+
+    nonisolated static func shouldAutoLock(afterMinutes minutes: Int, lastActivityAt: Date, now: Date = Date()) -> Bool {
+        minutes > 0 && now.timeIntervalSince(lastActivityAt) >= TimeInterval(minutes) * 60
     }
 
     private nonisolated func evaluate(reason: String) async throws {
