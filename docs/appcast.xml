@@ -3,16 +3,17 @@
     <channel>
         <title>VPass</title>
         <item>
-            <title>1.1.0</title>
-            <pubDate>Wed, 21 Oct 2026 13:36:36 +0530</pubDate>
+            <title>1.1.1</title>
+            <pubDate>Thu, 31 Dec 2026 15:47:34 +0530</pubDate>
             <link>https://github.com/vsvanshi/vpass</link>
-            <sparkle:version>5</sparkle:version>
-            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+            <sparkle:version>6</sparkle:version>
+            <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/vsvanshi/vpass/releases/download/v1.1.0/VPass-1.1.0.dmg" length="5363361" type="application/octet-stream" sparkle:edSignature="Dio2WW43CsptEBTGOZbGsIHQvqdw+L0f7/esiQauWNQQO+EkWsg76t4Ni+BLfkYx88D4BYsNcO6DpLE6BC0rDQ=="/>
+            <enclosure url="https://github.com/vsvanshi/vpass/releases/download/v1.1.1/VPass-1.1.1.dmg" length="5368723" type="application/octet-stream" sparkle:edSignature="e9jfxDlx8AjzudtjXuJCcH9dQ5I7E3LZIllyI0gGxCO6Bvt3ngVhQxnVIJVRSJTKVyuhWqgA9pjwaaZnWbKqAw=="/>
             <sparkle:deltas>
-                <enclosure url="https://github.com/vsvanshi/vpass/releases/download/v1.1.0/VPass5-4.delta" sparkle:deltaFrom="4" length="639474" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="/urhnQ8Yw0ds0CeMiZAhON2Yts8Qr4plNr3m6Qo3UGgDjvaIZeAu1Y7EK6SRYIzvwa561+/5ya+rCbEa6xRDDg=="/>
-                <enclosure url="https://github.com/vsvanshi/vpass/releases/download/v1.1.0/VPass5-3.delta" sparkle:deltaFrom="3" length="677394" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="qGe2Egb3O2erxYMfXVLO1tIUfuJK76FIHGhnOY9ATX49HBb1YpRieFA9uPA4FutejVsjacLtT/IgHrYB2TtGCw=="/>
+                <enclosure url="https://github.com/vsvanshi/vpass/releases/download/v1.1.1/VPass6-5.delta" sparkle:deltaFrom="5" length="225142" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="UHwjEQ55v5zY63PdQQOZZMoLsnBjH+fSy7SM5rTuo4/0Lj+8hd+QxcJA5Sn8ibQGrWBZPfB/FA513818oeivAg=="/>
+                <enclosure url="https://github.com/vsvanshi/vpass/releases/download/v1.1.1/VPass6-4.delta" sparkle:deltaFrom="4" length="656538" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="fUvidX9qsjbDIZ11JMMG6XjzQYsqveJEqRlH8Gt63lljcThbkjsN3HI+IeapiQUyBg2vFT/6hDRchM5dgLC/CQ=="/>
+                <enclosure url="https://github.com/vsvanshi/vpass/releases/download/v1.1.1/VPass6-3.delta" sparkle:deltaFrom="3" length="687546" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="jKuoKOL/B+RL9pcR7ojkhCfuNkY4cwJ3dboRS1GQznNMqCwUj5XNc5yWqqD+tU++GraIhhJ9DWl5Ptoa6k69CA=="/>
             </sparkle:deltas>
         </item>
     </channel>
